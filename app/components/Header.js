@@ -1,34 +1,37 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import styles from "./Header.module.css";
-
-import { usePathname } from "next/navigation";
-
-const pathname = usePathname();
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
+  { name: "Skills", href: "/skills" },
   { name: "Projects", href: "/projects" },
+  { name: "Experience", href: "/experience" },
+  { name: "Testimonials", href: "/testimonials" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className={styles.header}>
       <div className={styles.container}>
+
         {/* Logo */}
-        <Link
-          href="#home"
-          className={styles.logo}
-          onClick={() => setMenuOpen(false)}
-        >
+        <Link href="/" className={styles.logo} onClick={closeMenu}>
           VIRAJ<span>.</span>
         </Link>
 
@@ -41,7 +44,9 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`${styles.navLink} ${isActive ? styles.active : ""}`}
+                className={`${styles.navLink} ${
+                  isActive ? styles.active : ""
+                }`}
                 aria-current={isActive ? "page" : undefined}
               >
                 {item.name}
@@ -51,13 +56,14 @@ export default function Header() {
         </nav>
 
         {/* Contact Button */}
-        <Link href="#contact" className={styles.contactBtn}>
+        <Link href="/contact" className={styles.headerBtn}>
           Let's Talk
           <ArrowUpRight size={17} />
         </Link>
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           className={styles.menuBtn}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -69,31 +75,44 @@ export default function Header() {
       </div>
 
       {/* Mobile Navigation */}
-      <nav
+      <div
         id="mobile-navigation"
         className={`${styles.mobileNav} ${
           menuOpen ? styles.mobileNavOpen : ""
         }`}
+        aria-hidden={!menuOpen}
       >
-        {navLinks.map((link) => (
-          <Link
-            key={link.name}
-            href={link.href}
-            className={styles.mobileLink}
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.name}
-          </Link>
-        ))}
+        <nav>
+          {navLinks.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+                aria-current={isActive ? "page" : undefined}
+                className={`${styles.mobileNavLink} ${
+                  isActive ? styles.mobileActive : ""
+                }`}
+              >
+                {item.name}
+                <ArrowUpRight size={16} />
+              </Link>
+            );
+          })}
+        </nav>
 
         <Link
-          href="#contact"
-          className={styles.mobileContact}
-          onClick={() => setMenuOpen(false)}
+          href="/contact"
+          className={styles.mobileContactBtn}
+          onClick={closeMenu}
+          tabIndex={menuOpen ? 0 : -1}
         >
-          Let's Talk <ArrowUpRight size={17} />
+          Start a Project <ArrowUpRight size={17} />
         </Link>
-      </nav>
+      </div>
     </header>
   );
 }
