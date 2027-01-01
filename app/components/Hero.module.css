@@ -1,0 +1,432 @@
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 82px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 85px 40px 100px;
+  background: #101114;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+/* Left Content */
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  background: rgba(255, 107, 53, 0.07);
+  border-radius: 30px;
+  color: #d2d2d2;
+  font-size: 12px;
+  margin-bottom: 35px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: #36d399;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #36d399;
+}
+
+.intro {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #ff6b35;
+  margin-bottom: 12px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: clamp(55px, 7vw, 90px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -5px;
+  color: #ffffff;
+}
+
+.heading span {
+  color: #ff6b35;
+}
+
+.subHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 25px;
+  color: #ffffff;
+}
+
+.subHeading span {
+  color: #a5a5a5;
+}
+
+.description {
+  max-width: 550px;
+  margin-top: 25px;
+  color: #a6a6a6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 23px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryBtn {
+  background: #ff6b35;
+  color: #ffffff;
+}
+
+.primaryBtn:hover {
+  background: #e95724;
+  transform: translateY(-3px);
+}
+
+.secondaryBtn {
+  border: 1px solid #444;
+  color: #ffffff;
+}
+
+.secondaryBtn:hover {
+  border-color: #ff6b35;
+  color: #ff6b35;
+}
+
+/* Statistics */
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-top: 55px;
+}
+
+.statItem h3 {
+  font-size: 36px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.statItem h3 span {
+  color: #ff6b35;
+}
+
+.statItem p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #999999;
+}
+
+.statDivider {
+  height: 45px;
+  width: 1px;
+  background: #383838;
+}
+
+/* Right Visual */
+
+.visual {
+  position: relative;
+  min-height: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  background: rgba(255, 107, 53, 0.15);
+  filter: blur(100px);
+  border-radius: 50%;
+}
+
+.imageFrame {
+  position: relative;
+  z-index: 1;
+  width: 380px;
+  height: 460px;
+  padding: 10px;
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  border-radius: 180px 180px 25px 25px;
+  background: linear-gradient(
+    145deg,
+    #25262b,
+    #121316
+  );
+  overflow: hidden;
+}
+
+.profilePlaceholder {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #292a30, #17181c);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profilePlaceholder span {
+  font-size: 105px;
+  font-weight: 900;
+  letter-spacing: -8px;
+  color: #ff6b35;
+}
+
+.profilePlaceholder p {
+  margin-top: 10px;
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* Floating Cards */
+
+.floatingCard,
+.floatingCardTwo {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #37383d;
+  border-radius: 10px;
+  background: rgba(30, 31, 36, 0.95);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.floatingCard {
+  top: 115px;
+  left: -35px;
+}
+
+.floatingCardTwo {
+  bottom: 90px;
+  right: -35px;
+}
+
+.cardIcon,
+.floatingCardTwo > svg {
+  color: #ff6b35;
+}
+
+.floatingCard h4,
+.floatingCardTwo h4 {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.floatingCard p,
+.floatingCardTwo p {
+  font-size: 10px;
+  color: #999999;
+  margin-top: 5px;
+}
+
+.sparkle {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  color: #ff6b35;
+}
+
+/* Scroll Indicator */
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #777777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1050px) {
+  .container {
+    gap: 35px;
+  }
+
+  .imageFrame {
+    width: 320px;
+    height: 410px;
+  }
+
+  .floatingCard {
+    left: -15px;
+  }
+
+  .floatingCardTwo {
+    right: -15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 65px 22px 85px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .heading {
+    font-size: clamp(55px, 12vw, 75px);
+    letter-spacing: -3px;
+  }
+
+  .subHeading {
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .stats {
+    margin-top: 40px;
+  }
+
+  .visual {
+    min-height: 450px;
+  }
+
+  .imageFrame {
+    width: min(310px, 80%);
+    height: 390px;
+  }
+
+  .floatingCard {
+    left: 0;
+    top: 90px;
+  }
+
+  .floatingCardTwo {
+    right: 0;
+    bottom: 65px;
+  }
+
+  .sparkle {
+    right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 50px 18px 75px;
+  }
+
+  .availability {
+    font-size: 10px;
+  }
+
+  .heading {
+    font-size: 56px;
+  }
+
+  .subHeading {
+    font-size: 25px;
+  }
+
+  .buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+
+  .statItem h3 {
+    font-size: 30px;
+  }
+
+  .visual {
+    min-height: 410px;
+  }
+
+  .imageFrame {
+    height: 350px;
+    width: 260px;
+  }
+
+  .floatingCard,
+  .floatingCardTwo {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .floatingCard h4,
+  .floatingCardTwo h4 {
+    font-size: 10px;
+  }
+
+  .floatingCard p,
+  .floatingCardTwo p {
+    font-size: 9px;
+  }
+
+  .scrollIndicator {
+    font-size: 8px;
+  }
+}
