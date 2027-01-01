@@ -36,7 +36,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className={styles.nav}>
+        <nav className={styles.desktopNav}>
           {navLinks.map((item) => {
             const isActive = pathname === item.href;
 
@@ -56,7 +56,7 @@ export default function Header() {
         </nav>
 
         {/* Contact Button */}
-        <Link href="/contact" className={styles.headerBtn}>
+        <Link href="/contact" className={styles.contactBtn}>
           Let's Talk
           <ArrowUpRight size={17} />
         </Link>
