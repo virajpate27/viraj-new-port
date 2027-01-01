@@ -1,9 +1,7 @@
 
 import styles from "./Footer.module.css";
 import {
-  Instagram,
-  Linkedin,
-  Facebook,
+  
   ArrowUpRight,
   ArrowUp,
   Code2,
@@ -55,7 +53,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Instagram"
               >
-                <Instagram size={18} />
+               Instagram
               </a>
 
               <a
@@ -64,7 +62,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
               >
-                <Linkedin size={18} />
+               Linkedin
               </a>
 
               <a
@@ -73,7 +71,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
               >
-                <Facebook size={18} />
+                Facebook
               </a>
             </div>
           </div>

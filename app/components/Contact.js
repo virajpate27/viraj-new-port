@@ -8,9 +8,7 @@ import {
   MapPin,
   ArrowUpRight,
   Send,
-  Instagram,
-  Linkedin,
-  Facebook,
+ 
 } from "lucide-react";
 
 export default function Contact() {
@@ -118,7 +116,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <Instagram size={19} />
+                  insta
                 </a>
                 <a
                   href="https://www.linkedin.com/"
@@ -126,7 +124,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin size={19} />
+                  Linkdin
                 </a>
                 <a
                   href="https://www.facebook.com/"
@@ -134,7 +132,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   aria-label="Facebook"
                 >
-                  <Facebook size={19} />
+                Facebook
                 </a>
               </div>
             </div>
