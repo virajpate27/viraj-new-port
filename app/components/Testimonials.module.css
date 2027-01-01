@@ -1,0 +1,162 @@
+.testimonials {
+  padding: 110px 7%;
+  background: #101010;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  color: #ff6b35;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  font-weight: 750;
+}
+
+.sectionHeading h2 span {
+  color: #ff6b35;
+}
+
+.sectionHeading > p {
+  color: #999;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px;
+  min-height: 340px;
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #ff6b35;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.quoteIcon {
+  color: #ff6b35;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  color: #ffb547;
+}
+
+.review {
+  color: #c2c2c2;
+  font-size: 14px;
+  line-height: 1.9;
+  flex: 1;
+  margin: 0 0 28px;
+}
+
+.cardBottom {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 20px;
+  border-top: 1px solid #303030;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.13);
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  color: #ff6b35;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cardBottom h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+  color: #fff;
+}
+
+.cardBottom p {
+  font-size: 12px;
+  color: #888;
+  margin: 0;
+}
+
+.project {
+  color: #ff6b35;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.demoLabel {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonials {
+    padding: 75px 5%;
+  }
+
+  .sectionHeading {
+    margin-bottom: 35px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card {
+    min-height: 300px;
+    padding: 25px 22px;
+  }
+}
