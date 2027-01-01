@@ -11,7 +11,7 @@ export default function Footer() {
   // const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: "Home", link: "#home" },
+    { name: "Home", link: "/" },
     { name: "About", link: "/about" },
     { name: "Services", link: "/services" },
     { name: "Projects", link: "/projects" },

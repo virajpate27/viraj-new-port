@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -6,8 +5,12 @@ import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import styles from "./Header.module.css";
 
+import { usePathname } from "next/navigation";
+
+const pathname = usePathname();
+
 const navLinks = [
-  { name: "Home", href: "#home" },
+  { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Projects", href: "/projects" },
@@ -20,7 +23,6 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-
         {/* Logo */}
         <Link
           href="#home"
@@ -31,16 +33,21 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={styles.navLink}
-            >
-              {link.name}
-            </Link>
-          ))}
+        <nav className={styles.nav}>
+          {navLinks.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.navLink} ${isActive ? styles.active : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Contact Button */}
@@ -59,7 +66,6 @@ export default function Header() {
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
-
       </div>
 
       {/* Mobile Navigation */}

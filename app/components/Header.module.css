@@ -162,3 +162,29 @@
     font-size: 23px;
   }
 }
+
+.navLink {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navLink:hover {
+  color: #ff6b35;
+}
+
+.active {
+  color: #ff6b35;
+}
+
+.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  background: #ff6b35;
+  border-radius: 2px;
+}
