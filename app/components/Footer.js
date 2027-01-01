@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // const currentYear = new Date().getFullYear();
 
   const quickLinks = [
     { name: "Home", link: "#home" },
@@ -122,7 +122,7 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className={styles.bottom}>
           <p>
-            © {currentYear} <strong>Viraj Pate.</strong> All Rights Reserved.
+            © 2027 <strong>Viraj Pate.</strong> All Rights Reserved.
           </p>
 
           <p className={styles.credit}>
