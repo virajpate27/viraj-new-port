@@ -1,0 +1,164 @@
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(16, 17, 20, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.container {
+  max-width: 1280px;
+  height: 82px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #ff6b35;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.navLink {
+  color: #b5b5b5;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: #ff6b35;
+}
+
+.contactBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 21px;
+  background: #ff6b35;
+  color: #ffffff;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contactBtn:hover {
+  background: #e95724;
+  transform: translateY(-2px);
+}
+
+.menuBtn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.mobileNav {
+  display: none;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 900px) {
+  .container {
+    height: 72px;
+    padding: 0 22px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .contactBtn {
+    display: none;
+  }
+
+  .menuBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    border-top: 1px solid transparent;
+    transition: max-height 0.35s ease,
+      opacity 0.3s ease,
+      padding 0.35s ease,
+      visibility 0.3s ease;
+  }
+
+  .mobileNavOpen {
+    max-height: 400px;
+    opacity: 1;
+    visibility: visible;
+    padding: 15px 22px 25px;
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .mobileLink {
+    color: #d0d0d0;
+    padding: 12px 0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+  }
+
+  .mobileLink:hover {
+    color: #ff6b35;
+  }
+
+  .mobileContact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 7px;
+    background: #ff6b35;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 18px;
+    height: 68px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
